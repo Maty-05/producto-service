@@ -1,0 +1,43 @@
+# ===================================================================
+# Configuración POR DEFECTO -> lista para Render (PostgreSQL)
+# Los valores se toman de variables de entorno que entrega Render.
+# Para desarrollo local con H2 usa el perfil "local" (ver README).
+# ===================================================================
+server:
+  # Render entrega el puerto en la variable PORT. En local usa 8080.
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: producto-service
+
+  # ---- Conexión a PostgreSQL ----
+  # Acepta DB_URL completa (método manual del docente) o la compone
+  # desde DB_HOST/DB_PORT/DB_NAME (método automático con render.yaml).
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:productosdb}}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # update: mantiene la tabla y NO borra los datos entre reinicios
+      # (necesario para demostrar persistencia en la defensa).
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # En producción no se ejecuta data.sql (evita datos duplicados).
+  sql:
+    init:
+      mode: never
+
+# ---- Swagger / OpenAPI ----
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs

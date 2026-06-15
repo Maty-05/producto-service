@@ -1,0 +1,26 @@
+# ===================================================================
+# Perfil LOCAL -> base de datos H2 en memoria (para desarrollo)
+# Actívalo con:  mvn spring-boot:run -Dspring-boot.run.profiles=local
+# ===================================================================
+spring:
+  datasource:
+    url: jdbc:h2:mem:productodb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  # Consola web de H2 en http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    defer-datasource-initialization: true
+
+  # Carga los datos de ejemplo de data.sql al iniciar
+  sql:
+    init:
+      mode: always

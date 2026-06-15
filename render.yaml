@@ -1,0 +1,44 @@
+# ===================================================================
+# Blueprint de Render (despliegue automático "Infrastructure as Code")
+# Crea la base de datos PostgreSQL y el servicio web ya conectados.
+#
+# Uso: en Render -> New + -> Blueprint -> conecta este repositorio.
+# Render lee este archivo y configura todo solo.
+# ===================================================================
+
+databases:
+  - name: bd-productos
+    databaseName: productosdb
+    user: productosuser
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: producto-service
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    envVars:
+      # Estas variables se toman AUTOMÁTICAMENTE de la base de datos creada arriba
+      - key: DB_HOST
+        fromDatabase:
+          name: bd-productos
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: bd-productos
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: bd-productos
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: bd-productos
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: bd-productos
+          property: password
